@@ -5,7 +5,7 @@ One sample is one independently prepared register of $`n`$ qubits in an unknown 
 Let $`X`$, $`Y`$ and $`Z`$ be the Pauli matrices. The Hermitian Clifford $`C=(X+Y)/\sqrt{2}`$ has eigenstates $`\lvert T_+\rangle=(\lvert 0\rangle+e^{i\pi/4}\lvert 1\rangle)/\sqrt{2}`$ and $`\lvert T_-\rangle=Z\lvert T_+\rangle`$. They have eigenvalues $`+1`$ and $`-1`$, respectively. Write $`P_+=(I+C)/2`$. The fidelity convention throughout is the overlap probability with the pure target.
 
 ```math
-F=\operatorname{Tr}(\rho P_+^{\otimes n}), \qquad e=1-F.
+F=\mathrm{Tr}(\rho P_+^{\otimes n}), \qquad e=1-F.
 ```
 
 Use $`a`$ for additive accuracy and $`b`$ for additive failure probability. The relative analysis denotes failure probability by $`\delta`$. The high-fidelity task takes a scale $`e_0`$ with $`e_0\le e\le 2e_0`$ and asks for relative error at most $`r e`$. The scale is common to the compared protocols.

@@ -9,7 +9,7 @@ The protocol uses $`O(r^{-2}e_0^{-1}\log(1/\delta))`$ shots when the batch size 
 On an ordered pair $`i,j`$, a CNOT from $`i`$ to $`j`$ sends the pair observable to
 
 ```math
-\operatorname{CNOT}_{i\to j}(C_iC_j)\operatorname{CNOT}_{i\to j}^{\dagger}
+\mathrm{CNOT}_{i\to j}(C_iC_j)\mathrm{CNOT}_{i\to j}^{\dagger}
 =Y_i\frac{I+Z_j}{2}+X_i\frac{I-Z_j}{2}.
 ```
 
@@ -45,7 +45,7 @@ The two constant strings on the whole batch contribute $`1-\alpha`$ and $`\alpha
 The orientation signs for the all-positive string have mean $`1/\sqrt{2}`$. Hoeffding's inequality gives $`\alpha\leq\exp(-k/4)`$. Choose $`k`$ so that $`\alpha\leq\min(e_0,r/8)`$ and take $`n\geq16k/r`$. These choices make the estimator's bias at most $`r e/2`$. Since $`W\in\{-1,0,+1\}`$, the pointwise inequality $`(1-W)^2\leq2(1-W)`$ gives
 
 ```math
-\operatorname{Var}(W)\leq 2\bigl(1-\mathbb E W\bigr)\leq2(e+\alpha).
+\mathrm{Var}(W)\leq 2\bigl(1-\mathbb E W\bigr)\leq2(e+\alpha).
 ```
 
 Bernstein's inequality bounds the statistical error of the rescaled mean by $`r e/2`$ with probability at least $`1-\delta`$ once the shot count reaches $`O(r^{-2}e_0^{-1}\log(1/\delta))`$. The two terms in the error bound sum to at most $`re`$. Clipping to $`[0,1]`$ can only decrease the absolute error.

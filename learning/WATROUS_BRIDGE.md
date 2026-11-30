@@ -20,15 +20,15 @@ The educational anchor is **John Watrous, *The Theory of Quantum Information***,
 | Watrous convention | Project convention | Meaning |
 |---|---|---|
 | $`u, u^*, uu^*`$ | $`\lvert\psi\rangle,\langle\psi\rvert,\lvert\psi\rangle\langle\psi\rvert`$ | A vector, its adjoint, and its pure-state projector. |
-| $`\mu(a)`$ | $`E_a`$ | The effect of outcome $`a`$. Its probability is $`\operatorname{Tr}(E_a\rho)`$. |
-| $`\mathrm F(\rho,\sigma)`$ | $`F=\mathrm F(\rho,P^{\otimes n})^2`$ | The benchmark uses squared fidelity with a pure target, hence $`F=\operatorname{Tr}(\rho P^{\otimes n})`$. |
-| $`\mathrm D(p\Vert q)`$ | $`D_{\rm KL}(p\Vert q)`$ with natural logarithms | Relative entropy of classical records. Multiply the base-two convention by $`\ln 2`$. |
+| $`\mu(a)`$ | $`E_a`$ | The effect of outcome $`a`$. Its probability is $`\mathrm{Tr}(E_a\rho)`$. |
+| $`\mathrm F(\rho,\sigma)`$ | $`F=\mathrm F(\rho,P^{\otimes n})^2`$ | The benchmark uses squared fidelity with a pure target, hence $`F=\mathrm{Tr}(\rho P^{\otimes n})`$. |
+| $`\mathrm D(p\Vert q)`$ | $`D_{\mathrm{KL}}(p\Vert q)`$ with natural logarithms | Relative entropy of classical records. Multiply the base-two convention by $`\ln 2`$. |
 
 Write $`C=(X+Y)/\sqrt 2`$, $`P=(I+C)/2`$, and $`\lvert T_+\rangle=(\lvert0\rangle+e^{i\pi/4}\lvert1\rangle)/\sqrt2`$. The vector $`\lvert T_+\rangle`$ is the $`+1`$ eigenvector of $`C`$, and $`P`$ projects onto that vector. For an i.i.d. sequence of $`N`$ batches, the state is $`\rho^{\otimes N}`$. The single batch $`\rho`$ can have correlations across its $`n`$ physical sites.
 
 ## From a measurement effect to the fidelity score
 
-Watrous's measurement framework gives the probability of each elementary record. If the experiment produces score $`s_a`$ on record $`a`$, its mean is $`\operatorname{Tr}(\rho\sum_a s_aE_a)`$. Choosing the scores therefore chooses the effective observable. For one qubit, choose $`X`$ or $`Y`$ with equal probability and record its eigenvalue multiplied by $`\sqrt 2`$. The effective observable is $`C`$. Keeping only the unscaled sign instead produces the two effects $`(I\pm C/\sqrt2)/2`$.
+Watrous's measurement framework gives the probability of each elementary record. If the experiment produces score $`s_a`$ on record $`a`$, its mean is $`\mathrm{Tr}(\rho\sum_a s_aE_a)`$. Choosing the scores therefore chooses the effective observable. For one qubit, choose $`X`$ or $`Y`$ with equal probability and record its eigenvalue multiplied by $`\sqrt 2`$. The effective observable is $`C`$. Keeping only the unscaled sign instead produces the two effects $`(I\pm C/\sqrt2)/2`$.
 
 The target projector expands into an average of $`2^n`$ subset observables. A fair independent choice at each site samples that average directly:
 

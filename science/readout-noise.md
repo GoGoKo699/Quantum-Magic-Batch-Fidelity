@@ -40,8 +40,8 @@ Write $`L=n-k`$ and $`m=|S|/2`$ for the number of pairs in the uniformly sampled
 
 ```math
 \begin{aligned}
-\operatorname{Var}(W_{\mathrm{corr}})
-&=\operatorname{Var}(W)+\mathbb E[G]\,\bigl(A_L(\gamma)-1\bigr),\\
+\mathrm{Var}(W_{\mathrm{corr}})
+&=\mathrm{Var}(W)+\mathbb E[G]\,\bigl(A_L(\gamma)-1\bigr),\\
 A_L(\gamma)
 &=\mathbb E_{S}\,\gamma^{-|S|}\\
 &=\frac{(1+\gamma^{-1})^L+(1-\gamma^{-1})^L}{2^L}.

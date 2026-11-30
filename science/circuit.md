@@ -3,7 +3,7 @@
 Let $`C=(X+Y)/\sqrt{2}`$ and let $`\lvert T_+\rangle=(\lvert0\rangle+e^{i\pi/4}\lvert1\rangle)/\sqrt{2}`$ be its positive eigenstate. Each shot consumes a fresh copy of the same $`n`$-qubit state $`\rho`$. The target is its global overlap with the pure product state.
 
 ```math
-F=\operatorname{Tr}\!\left[\rho\left(\frac{I+C}{2}\right)^{\otimes n}\right].
+F=\mathrm{Tr}\!\left[\rho\left(\frac{I+C}{2}\right)^{\otimes n}\right].
 ```
 
 The state $`\rho`$ can have arbitrary correlations and coherences among its qubits. The method uses trusted ideal CNOTs and single-qubit Pauli readout, with a classical choice of one measurement basis per pair. See [line connectivity](connectivity.md) when directly coupled pairs are unavailable.
@@ -33,7 +33,7 @@ Thus the returned sign is the result of a projective measurement of $`C\otimes C
 For a subset $`S\subseteq\{1,\ldots,n\}`$, let $`C_S`$ act as $`C`$ on $`S`$ and as the identity elsewhere. The expansion of the target projector gives
 
 ```math
-F=2^{-n}\sum_{S\subseteq\{1,\ldots,n\}}\operatorname{Tr}(\rho C_S).
+F=2^{-n}\sum_{S\subseteq\{1,\ldots,n\}}\mathrm{Tr}(\rho C_S).
 ```
 
 1. Draw a uniform subset $`S`$ using one independent fair bit per site. Pair its sites in increasing order. Keep the last site as a singleton if $`\lvert S\rvert`$ is odd.
@@ -43,7 +43,7 @@ F=2^{-n}\sum_{S\subseteq\{1,\ldots,n\}}\operatorname{Tr}(\rho C_S).
 The singleton's effect-weighted mean is $`(X+Y)/\sqrt2=C`$. For fixed $`S`$, tensoring the score observables on their disjoint supports gives
 
 ```math
-\mathbb E[W\mid S]=\operatorname{Tr}(\rho C_S),\qquad
+\mathbb E[W\mid S]=\mathrm{Tr}(\rho C_S),\qquad
 \mathbb E W=F,\qquad |W|\le\sqrt{2}.
 ```
 
