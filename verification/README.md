@@ -1,0 +1,25 @@
+# Reproduce the checks
+
+Run the following from the repository root with Python 3.10 or newer. The script uses only the standard library.
+
+```sh
+python3 -B verification/check_magic_batch.py
+```
+
+```text
+Paired measurement and additive projector: 62 subset cases passed.
+Adaptive local-Pauli transcripts: 16 policy and input cases passed.
+High-fidelity score: 205 sign-weight and withheld-size cases passed.
+Fixed-basis matching: 35 width and sign-weight cases passed.
+Calibrated report noise: 41 observable and moment cases passed.
+Line routing: 510 subsets and 87380 basis-state actions passed.
+```
+
+- **Paired measurement.** Compares the two effective measurement operators entry by entry with the spectral projectors of the two-site observable. It also checks the single-site effects and the full additive estimator operator for every subset on one through five sites. Comparing operator entries includes off-diagonal terms that affect coherent inputs.
+- **Local Pauli readout.** Enumerates both adaptive Born-rule transcripts and the classical noisy-word simulator for all three-site magic-basis words under two policies. The policies exercise basis and site selection from earlier outcomes, repeated measurement, and early stopping.
+- **High-fidelity score.** Enumerates the distribution of the held-out sites and the even-subset signs for batch sizes two through ten. For each sign weight and odd held-out size it checks the two constant-sign scores, the mixed-sign leakage bound, and the score's second-moment inequality.
+- **Fixed-basis matching.** Checks the effective observable of the pair score with preselected bases and enumerates perfect matchings of even widths through ten. The check compares the count of matchings that never cross between sign groups with the formula in the relative-infidelity argument.
+- **Calibrated reporting noise.** Enumerates the true parity branches, report flips, and basis overrides at matched and mismatched calibrations. It checks the effective pair operator and the even-subset average of the second-moment factor.
+- **Line routing.** Enumerates all selected subsets and computational-basis inputs through eight sites. It compares the nearest-neighbor routed circuit with the direct disjoint CNOTs after relabeling wires and checks the gate-count and selected-gap tail bounds. All the routed gates are phase-free basis permutations, so the comparison checks their coherent action on these instances.
+
+The floating-point comparisons use an absolute tolerance of `1e-12`. These finite checks complement the [measurement](../science/circuit.md), [access equivalence](../science/local-pauli.md), [high-fidelity](../science/high-fidelity.md), [routing](../science/connectivity.md), and [reporting noise](../science/readout-noise.md) arguments.
