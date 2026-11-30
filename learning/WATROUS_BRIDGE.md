@@ -1,0 +1,55 @@
+# From Watrous to magic-batch fidelity
+
+A source delivers an $`n`$-qubit register in some state $`\rho`$. The reference is the batch of $`n`$ ideal resource states used to inject the $`T`$ gate. The benchmark is the overlap with that entire target. The central question is what the verifier can learn from single-qubit Pauli measurements and what changes when the verifier can couple disjoint pairs of qubits.
+
+The educational anchor is **John Watrous, *The Theory of Quantum Information***, Cambridge University Press, 2018. The sections below use the **standard-layout January 2018 prepublication manuscript** linked on [the author's books and courses page](https://jhwatrous.github.io/books-and-courses.html). Use the [30-milestone map](MILESTONES.md) for the learning order and the [science model](../science/model.md) for the theorem assumptions.
+
+## Targeted readings
+
+| Topic | Sections from the anchor | How the project uses them |
+|---|---|---|
+| Operators, tensor products and spectra | [Sections 1.1.2–1.1.3](https://jhwatrous.github.io/TQI.1.pdf) | Build the target projector and calculate the eigenvalues of the effective observables. |
+| Distributions, expectations and variance | [Section 1.2.2](https://jhwatrous.github.io/TQI.1.pdf) | Average a random subset score and distinguish its expectation from the accuracy of a sample mean. |
+| Registers, density operators and reductions | [Sections 2.1.1–2.1.3](https://jhwatrous.github.io/TQI.2.pdf) | Separate correlations within one batch from independent preparations of the whole register. |
+| Channels and measurements | [Sections 2.2.1–2.2.2 and 2.3.1–2.3.2](https://jhwatrous.github.io/TQI.2.pdf) | Pull measurements back through gates and combine settings and outcomes into the measurement effects of one score. |
+| Distinguishability and pure-state fidelity | [Sections 3.1.1 and 3.2.1](https://jhwatrous.github.io/TQI.3.pdf) | Interpret fidelity as a pure-target overlap and connect an estimator to a two-hypothesis decision. |
+| Relative entropy and classical data processing | [Sections 5.1.1–5.1.2](https://jhwatrous.github.io/TQI.5.pdf) | Track the information in classical records after randomization or coarse-graining. |
+
+## Notation and conventions
+
+| Watrous convention | Project convention | Meaning |
+|---|---|---|
+| $`u, u^*, uu^*`$ | $`\lvert\psi\rangle,\langle\psi\rvert,\lvert\psi\rangle\langle\psi\rvert`$ | A vector, its adjoint, and its pure-state projector. |
+| $`\mu(a)`$ | $`E_a`$ | The effect of outcome $`a`$. Its probability is $`\operatorname{Tr}(E_a\rho)`$. |
+| $`\mathrm F(\rho,\sigma)`$ | $`F=\mathrm F(\rho,P^{\otimes n})^2`$ | The benchmark uses squared fidelity with a pure target, hence $`F=\operatorname{Tr}(\rho P^{\otimes n})`$. |
+| $`\mathrm D(p\Vert q)`$ | $`D_{\rm KL}(p\Vert q)`$ with natural logarithms | Relative entropy of classical records. Multiply the base-two convention by $`\ln 2`$. |
+
+Write $`C=(X+Y)/\sqrt 2`$, $`P=(I+C)/2`$, and $`\lvert T_+\rangle=(\lvert0\rangle+e^{i\pi/4}\lvert1\rangle)/\sqrt2`$. The vector $`\lvert T_+\rangle`$ is the $`+1`$ eigenvector of $`C`$, and $`P`$ projects onto that vector. For an i.i.d. sequence of $`N`$ batches, the state is $`\rho^{\otimes N}`$. The single batch $`\rho`$ can have correlations across its $`n`$ physical sites.
+
+## From a measurement effect to the fidelity score
+
+Watrous's measurement framework gives the probability of each elementary record. If the experiment produces score $`s_a`$ on record $`a`$, its mean is $`\operatorname{Tr}(\rho\sum_a s_aE_a)`$. Choosing the scores therefore chooses the effective observable. For one qubit, choose $`X`$ or $`Y`$ with equal probability and record its eigenvalue multiplied by $`\sqrt 2`$. The effective observable is $`C`$. Keeping only the unscaled sign instead produces the two effects $`(I\pm C/\sqrt2)/2`$.
+
+The target projector expands into an average of $`2^n`$ subset observables. A fair independent choice at each site samples that average directly:
+
+```math
+P^{\otimes n}=2^{-n}\sum_{S\subseteq[n]} C_S,
+\qquad C_S=\bigotimes_{i=1}^n
+\begin{cases}C,&i\in S,\\I,&i\notin S.\end{cases}
+```
+
+Implementing every selected site by the one-site score could multiply the score bound by $`\sqrt 2`$ at each site. The [two-site circuit](../science/circuit.md) groups those sites into pairs. A CNOT followed by a computational-basis measurement of its target selects between a control $`Y`$ measurement and a control $`X`$ measurement. Pulling the joint score back through the CNOT gives the observable $`C\otimes C`$ with score in $`\{+1,-1\}`$. The one-site scaling then appears at most once. The trace formula remains valid on an entangled batch because the effects for disjoint pairs form a tensor-product measurement on that batch.
+
+For a two-qubit example with $`S=\{1,2\}`$, suppose the target reports $`+1`$ in its $`Z`$ measurement. Measure $`Y`$ on the control and retain its sign. A target $`-1`$ report calls for $`X`$. Both branches contribute to the same pair mean. On $`\lvert T_+\rangle\otimes\lvert T_-\rangle`$, the ideal pair score is always $`-1`$. The global fidelity estimate also samples the two singleton subsets and the empty subset. Together these four settings have mean zero on this example.
+
+## From local effects to noisy population recovery
+
+The product $`C`$ eigenbasis defines a probability distribution $`p(x)`$ for the batch. The all-positive string has probability $`F`$. The unscaled two-outcome measurement above is diagonal in that basis. Given the label at a site, it flips the sign with probability $`(1-1/\sqrt2)/2`$. The whole vector is therefore a sample from $`p`$ passed through independent binary symmetric channels. This distribution identity holds when $`\rho`$ has coherences because diagonal effects only sample its diagonal entries in that basis.
+
+For the reverse direction, choose states that are already diagonal in the product $`C`$ basis. For those states, an adaptive single-qubit Pauli protocol can be simulated from one noisy vector and local randomness. The first $`X`$ or $`Y`$ read on an untouched site can use that site's noisy sign. A first $`Z`$ read has an input-independent fair sign. Once a site has been measured, its conditional single-site state is known and later reads use that state. The [complete reduction](../science/local-pauli.md) gives the simulation for the whole adaptive transcript and imports the sharp classical single-coordinate rate. The [related work](../references/RELATED_WORK.md) identifies the classical theorem and the distinct phase-state protocol with shared-control fan-out.
+
+## Near-unit fidelity and physical measurement costs
+
+An additive fidelity guarantee treats all points of the interval $`[0,1]`$ alike. An estimate of small infidelity $`e=1-F`$ at relative error $`r`$ needs an additive error at most $`re`$. The project adapts the subset score to that scale by averaging over even subsets in one part of a batch and using the other part to read the overall sign. The even-subset mean singles out the two constant sign patterns, and the majority measurement distinguishes their signs with a calibrated error. The [high-fidelity analysis](../science/high-fidelity.md) bounds both the bias and variance and gives a lower bound under general one-batch stabilizer access. The field-conjugation and noisy-population results are supplied by the project proofs and research literature.
+
+The [connectivity analysis](../science/connectivity.md) prices the swaps needed when the pair endpoints lack direct edges. The [readout-noise analysis](../science/readout-noise.md) identifies what calibration or added sampling buys under an explicit report model. These two analyses connect gate resources and accuracy to an implementation. They are independent of the textbook fidelity convention.

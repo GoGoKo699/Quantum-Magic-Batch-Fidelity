@@ -9,7 +9,7 @@
 
 The paired circuit samples a random subset of the batch, matches the selected sites, and measures one signed parity per pair. A single Pauli readout handles an unmatched site. The product score is unbiased for global fidelity and has magnitude at most $`\sqrt{2}`$. One batch is consumed per shot, with at most $`\lfloor n/2\rfloor`$ CNOTs and no ancillary qubits. The one-layer count assumes direct connectivity between the chosen pairs.
 
-Near unit fidelity, the relevant quantity is the infidelity $`e`$. At fixed relative accuracy and confidence, a batch of logarithmic size in $`1/e`$ is sufficient for $`O(1/e)`$ copies. At any fixed batch size, even arbitrary adaptive stabilizer measurements on individual batches can require $`\Omega(e^{-2})`$ copies. The two regimes are connected by a parity measurement that detects mixed magic-basis signs and a local majority measurement that distinguishes the two uniform signs.
+Near unit fidelity, the relevant quantity is the infidelity $`e`$. Given the infidelity scale, at fixed relative error below one-third and fixed confidence, a batch of logarithmic size in $`1/e`$ is sufficient for $`O(1/e)`$ copies. At any fixed batch size, even arbitrary adaptive stabilizer measurements on individual batches can require $`\Omega(e^{-2})`$ copies. The two regimes are connected by a parity measurement that detects mixed magic-basis signs and a local majority measurement that distinguishes the two uniform signs.
 
 ## Read the science
 
@@ -37,7 +37,7 @@ See the [verification guide](verification/README.md) for requirements and the sc
 
 ## Scope
 
-The copy bounds assume independent preparations of the same unknown batch state. They allow arbitrary correlations and coherence within each batch. The main separation uses trusted ideal readout. The calibrated noise analysis treats report errors, with the underlying projection and gates ideal. Hardware routing and readout costs are discussed in their respective accounts.
+The copy bounds assume independent preparations of the same unknown batch state. They allow arbitrary correlations and coherence within each batch. The main separation uses trusted ideal readout. The calibrated noise analysis treats report errors, with the underlying projection ideal. It also identifies a restricted class of gate faults that enter as report flips. Hardware routing and readout costs are discussed in their respective accounts.
 
 ## Purpose and contact
 
