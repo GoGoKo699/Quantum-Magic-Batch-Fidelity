@@ -23,3 +23,20 @@ Line routing: 510 subsets and 87380 basis-state actions passed.
 - **Line routing.** Enumerates all selected subsets and computational-basis inputs through eight sites. It compares the nearest-neighbor routed circuit with the direct disjoint CNOTs after relabeling wires and checks the gate-count and selected-gap tail bounds. All the routed gates are phase-free basis permutations, so the comparison checks their coherent action on these instances.
 
 The floating-point comparisons use an absolute tolerance of `1e-12`. These finite checks complement the [measurement](../science/circuit.md), [access equivalence](../science/local-pauli.md), [high-fidelity](../science/high-fidelity.md), [routing](../science/connectivity.md), and [reporting noise](../science/readout-noise.md) arguments.
+
+## Noisy pair frontier
+
+The [noisy pair verifier](check_noisy_pair_frontier.py) uses NumPy and SciPy. The checked environment was Python 3.12.14, NumPy 2.3.5, and SciPy 1.17.0. Run from the repository root after installing those dependencies.
+
+```sh
+python3 -B verification/check_noisy_pair_frontier.py
+```
+
+```text
+Full pair-record simulation: 3780 cases, worst residual 2.22e-16.
+Noisy CNOT parity law: 20 product magic input and rate cases.
+Matching bias: 114 exact cases. Full score LP: 456 conditional means.
+Dimension-uniform lower construction: 15 weight-channel tail and mass cases.
+```
+
+The check enumerates commuting Pauli pairs with the second basis conditioned on the first report. It tests both one-sided and two-sided report noise, the stochastic factorization, and the first-report marginal used when deferring a basis choice. Conditional parity laws for the CNOT receiver are checked on all four latent product states. For widths three through fourteen, the verifier enumerates matching histograms and solves the score program with the HiGHS linear solver. It checks the bias for each latent weight after matching, orientation, and report noise. Cases up to width 512 verify the signed hard pair, its output coefficient tail, and the separation at weight zero. The floating-point tolerance is `1e-10`. The [proof](../science/noisy-pair-frontier.md) establishes the arbitrary-width claim.
