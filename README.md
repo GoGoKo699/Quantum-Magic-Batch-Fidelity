@@ -2,13 +2,18 @@
 
 **How many batches does it take to measure the global fidelity of a magic-state factory?** A batch of individually good magic states can still have correlated errors. This project estimates the overlap of a supplied batch with the full product target using Clifford gates and Pauli readout.
 
+**Sister project.** [Fermionic-Correlation-Readout](https://github.com/GoGoKo699/Fermionic-Correlation-Readout) contributes the Bell-path construction behind [terminal fidelity readout on a line](science/terminal-line-fidelity.md). The random projector-term method used here also gives a [fidelity estimator for signed Majorana matchings](https://github.com/GoGoKo699/Fermionic-Correlation-Readout/blob/main/science/dimer-fidelity.md).
+
 | Readout on each batch | Copies at fixed small additive error and fixed confidence |
 |---|---:|
 | Adaptive single-qubit Pauli readout | $`\exp(\Theta(n^{1/3}))`$ |
 | Ideal disjoint CNOT layer with pair-local feedforward | $`O(1)`$ |
 | Same pair access with independent report flips $`p,q`$ | $`\exp\!\big(\Theta(1+[n(p+q)]^{1/3})\big)`$ |
+| Ideal terminal readout with one cross-site CNOT layer on a line | $`O(1)`$ |
 
 The paired circuit samples a random subset of the batch, matches the selected sites, and measures one signed parity per pair. A single Pauli readout handles an unmatched site. The product score is unbiased for global fidelity and has magnitude at most $`\sqrt{2}`$. One batch is consumed per shot, with at most $`\lfloor n/2\rfloor`$ CNOTs and no ancillary qubits. The one-layer count assumes direct connectivity between the chosen pairs.
+
+On a line with up to two auxiliary ports per site, one layer of neighboring CNOTs prepares Bell links. On-site Clifford gates and a single terminal measurement round yield a bounded, unbiased score for the same global fidelity. Zero cross-site layers leave the exponential single-qubit Pauli lower bound in force, even with site-local stabilizer ancillas. [Terminal line proof](science/terminal-line-fidelity.md)
 
 With calibrated report flips, randomly matching nearly the entire batch and keeping one orientation read gives a matching additive copy bound. The bounded-cost regime requires a bounded cumulative report error $`n(p+q)`$. The converse accepts both reports and allows adaptive choices within one layer of disjoint two-qubit Clifford blocks. [Proof and resource account](science/noisy-pair-frontier.md)
 
@@ -23,6 +28,7 @@ Near unit fidelity, the relevant quantity is the infidelity $`e`$. Given the inf
 | Why does the single-qubit Pauli baseline grow with batch size? | [Noisy population recovery](science/local-pauli.md) |
 | When can small infidelity be measured with relative accuracy? | [The high-fidelity regime](science/high-fidelity.md) |
 | What changes on a nearest-neighbor line? | [Connectivity costs](science/connectivity.md) |
+| How do Bell links give one cross-site layer and one terminal measurement round? | [Terminal fidelity readout](science/terminal-line-fidelity.md) |
 | What is the sharp additive cost under calibrated report flips? | [Noisy pair frontier](science/noisy-pair-frontier.md) |
 | How do report flips affect relative infidelity? | [Readout noise](science/readout-noise.md) |
 | Which ingredients and comparison results come from prior work? | [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib) |
@@ -35,9 +41,10 @@ The educational anchor is **John Watrous, *The Theory of Quantum Information* (2
 
 ```bash
 python3 -B verification/check_magic_batch.py
+python3 -B verification/check_terminal_line.py
 ```
 
-The [verification guide](verification/README.md) also gives the command for the noisy-pair simulator and parity-weight score checks. The proofs establish the asymptotic statements.
+The [verification guide](verification/README.md) describes the terminal line checks and gives the command for the noisy-pair simulator and parity-weight score checks. The proofs establish the asymptotic statements.
 
 ## Scope
 

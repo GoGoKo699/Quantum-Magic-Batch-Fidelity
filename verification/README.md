@@ -24,6 +24,16 @@ Line routing: 510 subsets and 87380 basis-state actions passed.
 
 The floating-point comparisons use an absolute tolerance of `1e-12`. These finite checks complement the [measurement](../science/circuit.md), [access equivalence](../science/local-pauli.md), [high-fidelity](../science/high-fidelity.md), [routing](../science/connectivity.md), and [reporting noise](../science/readout-noise.md) arguments.
 
+## Terminal fidelity on a line
+
+Run the standard-library [terminal line verifier](check_terminal_line.py) from the repository root.
+
+```sh
+python3 -B verification/check_terminal_line.py
+```
+
+The verifier checks the Heisenberg pullback of every product of the decoded signs for each subset and readout setting on one through seven sites. Exact Pauli arithmetic checks the signs and the initialization of the auxiliary ports. A separate integer calculation checks the score for every relative-sign sector for selected widths through ten, including singleton and empty subsets. The [terminal line proof](../science/terminal-line-fidelity.md) gives the circuit identity and copy bound at arbitrary width.
+
 ## Noisy pair frontier
 
 The [noisy pair verifier](check_noisy_pair_frontier.py) uses NumPy and SciPy. The checked environment was Python 3.12.14, NumPy 2.3.5, and SciPy 1.17.0. Run from the repository root after installing those dependencies.

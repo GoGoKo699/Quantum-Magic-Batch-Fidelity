@@ -460,15 +460,15 @@ The **12 background milestones** connect the batch state to measurement effects,
 
 ### M22 Routing paired measurements on a line
 
-**Central question.** How do sparse connections change the circuit depth?
+**Central question.** How do sparse connections and auxiliary ports change the circuit depth?
 
-**Understanding target.** Translate the disjoint-pair rule into nearest-neighbor gates and separate count from depth.
+**Understanding target.** Translate the disjoint-pair rule into nearest-neighbor gates and see how Bell links give a terminal measurement of the same additive fidelity.
 
 **Prerequisites.** [M08](#m08-gates-before-measurements), [M13](#m13-a-random-subset-realizes-the-projector), [M14](#m14-the-paired-observable), [M18](#m18-the-additive-estimator-end-to-end).
 
 **Revise.** On a line, pair successive selected sites in position order. The intervals between endpoints of these pairs are disjoint. Swap along each interval to bring the endpoints together, apply its CNOT and read the two qubits at their tracked positions.
 
-**Learn.** The gate count adds interval lengths. The parallel depth depends on the longest interval. Fair independent subset selection yields a logarithmic longest gap with high probability.
+**Learn.** The gate count adds interval lengths. The parallel depth depends on the longest interval. Fair independent subset selection yields a logarithmic longest gap with high probability. With auxiliary ports, prepare Bell pairs across the occupied span in one cross-site layer. The terminal reports recover a relative $`Z`$ sign for each pair of consecutive selected sites and one equatorial sign across the subset. Reconstruct the relative signs for selected sites $`1,3,5`$ when the two decoded checks report $`-1`$ and $`+1`$, using $`z_1=1`$.
 
 **Test.** If one shot has disjoint routing intervals of lengths 2 and 8, which quantity governs the parallel routing depth?
 
@@ -477,7 +477,7 @@ The **12 background milestones** connect the batch state to measurement effects,
 - C. The shortest interval
 - D. The length 8
 
-**Canonical sources.** [Nearest-neighbor implementation](../science/connectivity.md).
+**Canonical sources.** [Nearest-neighbor implementation](../science/connectivity.md), [Terminal line fidelity](../science/terminal-line-fidelity.md), [Watrous §6.3.1](https://jhwatrous.github.io/TQI.6.pdf).
 
 ### M23 Calibration and readout costs
 
@@ -645,5 +645,5 @@ The **12 background milestones** connect the batch state to measurement effects,
 - C. The local noisy-population-recovery rate
 - D. The nearest-neighbor routing depth
 
-**Canonical sources.** [Scientific model](../science/model.md), [Paired circuit and additive estimate](../science/circuit.md), [Single-qubit Pauli comparison](../science/local-pauli.md), [High-fidelity analysis](../science/high-fidelity.md), [Nearest-neighbor implementation](../science/connectivity.md), [Noisy pair frontier](../science/noisy-pair-frontier.md), [Readout-noise model](../science/readout-noise.md), [Verification guide](../verification/README.md).
+**Canonical sources.** [Scientific model](../science/model.md), [Paired circuit and additive estimate](../science/circuit.md), [Single-qubit Pauli comparison](../science/local-pauli.md), [High-fidelity analysis](../science/high-fidelity.md), [Nearest-neighbor implementation](../science/connectivity.md), [Terminal line fidelity](../science/terminal-line-fidelity.md), [Noisy pair frontier](../science/noisy-pair-frontier.md), [Readout-noise model](../science/readout-noise.md), [Verification guide](../verification/README.md).
 
