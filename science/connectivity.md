@@ -2,6 +2,8 @@
 
 Place the $`n`$ input qubits on line sites $`1,\ldots,n`$. Assume ideal adjacent CNOTs in the required orientations, ideal single-qubit basis changes and readouts, and classical feedforward from each target to its measured control. If only one orientation of CNOT is native on an edge, Hadamards on both qubits before and after convert its orientation. The two-qubit counts below use one adjacent CNOT per inverted-direction gate. An inverted-direction CNOT uses four additional Hadamards in two one-qubit layers.
 
+The routing below uses the data register alone. A site with auxiliary ports also admits a [terminal additive-fidelity measurement](terminal-line-fidelity.md) with one cross-site layer. It prepares Bell links and recovers its checks from a single terminal record.
+
 ## Route consecutive selected sites
 
 List the sites in the sampled subset as $`s_1\lt \cdots\lt s_m`$. Pair $`(s_1,s_2),(s_3,s_4),\ldots`$ and keep $`s_m`$ as a singleton when $`m`$ is odd. For each pair $`(i,j)`$, move the qubit at $`i`$ right to position $`j-1`$ with $`j-i-1`$ adjacent SWAPs, then apply the CNOT from its new location to $`j`$. The closed intervals $`[i,j]`$ of the pairs are disjoint. Each interval can therefore perform its SWAPs in parallel with the other intervals, and all pair CNOTs fit into one final entangling layer.

@@ -1,6 +1,6 @@
 # Quantum Magic Batch Fidelity
 
-> Global fidelity of a supplied batch to the product T-gate resource target, using pair-local Clifford readout.
+> Global fidelity of a supplied batch to the product T-gate resource target, using Clifford pair readout or terminal Bell-link readout on a line.
 
 Start with README.md for the question, cost comparison and reader routes. The authoritative model and theorem scopes are in science/model.md. Independent copies are whole batches. Within a batch the state can be arbitrary.
 
@@ -10,6 +10,7 @@ Start with README.md for the question, cost comparison and reader routes. The au
 - science/local-pauli.md: exact minimax reduction to noisy population recovery under adaptive single-qubit Pauli readout.
 - science/high-fidelity.md: orientation from withheld sites, inverse-infidelity cost in large batches, and fixed-width arithmetic lower bound.
 - science/connectivity.md: geometric implementation, adjacent CNOT work, and probability bounds on depth.
+- science/terminal-line-fidelity.md: one cross-site CNOT layer with auxiliary ports, terminal joint measurement, additive score, and zero-layer lower bound.
 - science/noisy-pair-frontier.md: optimal additive batch law under calibrated report flips, random-matching estimator and adaptive full-record converse.
 - science/readout-noise.md: inverse correction, calibration requirements and variance for relative infidelity.
 
@@ -19,3 +20,4 @@ Start with README.md for the question, cost comparison and reader routes. The au
 - learning/MILESTONES.md: the 30-stop route through the measurement and statistical arguments.
 - verification/README.md: finite checks, command and evidence scope.
 - references/RELATED_WORK.md and references/references.bib: scientific attribution and source comparisons.
+- https://github.com/GoGoKo699/Fermionic-Correlation-Readout: sister project. Its Bell-path readout supplies the geometric construction, and its signed-Majorana-matching fidelity estimator uses random projector terms from this project.

@@ -14,6 +14,7 @@ The educational anchor is **John Watrous, *The Theory of Quantum Information***,
 | Channels and measurements | [Sections 2.2.1–2.2.2 and 2.3.1–2.3.2](https://jhwatrous.github.io/TQI.2.pdf) | Pull measurements back through gates and combine settings and outcomes into the measurement effects of one score. |
 | Distinguishability and pure-state fidelity | [Sections 3.1.1 and 3.2.1](https://jhwatrous.github.io/TQI.3.pdf) | Interpret fidelity as a pure-target overlap and connect an estimator to a two-hypothesis decision. |
 | Relative entropy and classical data processing | [Sections 5.1.1–5.1.2](https://jhwatrous.github.io/TQI.5.pdf) | Track the information in classical records after randomization or coarse-graining. |
+| Bell measurements and classical outcomes | [Section 6.3.1, especially Example 6.50](https://jhwatrous.github.io/TQI.6.pdf) | Identify the two Bell-basis signs at a skipped site and follow how they enter the decoded terminal measurement. |
 
 ## Notation and conventions
 
@@ -42,6 +43,12 @@ Implementing every selected site by the one-site score could multiply the score 
 
 For a two-qubit example with $`S=\{1,2\}`$, suppose the target reports $`+1`$ in its $`Z`$ measurement. Measure $`Y`$ on the control and retain its sign. A target $`-1`$ report calls for $`X`$. Both branches contribute to the same pair mean. On $`\lvert T_+\rangle\otimes\lvert T_-\rangle`$, the ideal pair score is always $`-1`$. The global fidelity estimate also samples the two singleton subsets and the empty subset. Together these four settings have mean zero on this example.
 
+## From Bell measurements to a terminal line circuit
+
+Example 6.50 lists the two-qubit Bell basis. Its states are simultaneous eigenvectors of $`ZZ`$ and $`XX`$, so the outcome of a local Bell measurement records both signs. In [terminal line readout](../science/terminal-line-fidelity.md), a skipped site produces those two signs from its adjacent ports. Multiplying $`ZZ`$ signs along a segment with its endpoint reports gives the relative $`Z`$ sign of the two selected data sites. Multiplying all $`XX`$ signs with the selected data reports gives the global equatorial sign.
+
+Use Sections 2.3.1 and 2.3.2 to check the joint measurement. For instance, on selected sites $`1,3,5`$, the first decoded relative sign measures $`Z_1Z_3`$. It commutes with the decoded global $`X_1X_3X_5`$ because their supports overlap in two places. The product of the two report signs has the effect of measuring the product of those operators. The proof checks every such product to identify the joint outcome law. The same measurement-effect framework supports the sister project's [readout of products of Majorana bilinears](https://github.com/GoGoKo699/Fermionic-Correlation-Readout/blob/main/science/dimer-fidelity.md).
+
 ## From local effects to noisy population recovery
 
 The product $`C`$ eigenbasis defines a probability distribution $`p(x)`$ for the batch. The all-positive string has probability $`F`$. The unscaled two-outcome measurement above is diagonal in that basis. Given the label at a site, it flips the sign with probability $`(1-1/\sqrt2)/2`$. The whole vector is therefore a sample from $`p`$ passed through independent binary symmetric channels. This distribution identity holds when $`\rho`$ has coherences because diagonal effects only sample its diagonal entries in that basis.
@@ -56,4 +63,4 @@ The [noisy pair proof](../science/noisy-pair-frontier.md) combines two uses of c
 
 An additive fidelity guarantee treats all points of the interval $`[0,1]`$ alike. An estimate of small infidelity $`e=1-F`$ at relative error $`r`$ needs an additive error at most $`re`$. The project adapts the subset score to that scale by averaging over even subsets in one part of a batch and using the other part to read the overall sign. The even-subset mean singles out the two constant sign patterns, and the majority measurement distinguishes their signs with a calibrated error. The [high-fidelity analysis](../science/high-fidelity.md) bounds both the bias and variance and gives a lower bound under general one-batch stabilizer access. The field-conjugation and noisy-population results are supplied by the project proofs and research literature.
 
-The [connectivity analysis](../science/connectivity.md) prices the swaps needed when the pair endpoints lack direct edges. The [readout-noise analysis](../science/readout-noise.md) identifies what calibration or added sampling buys under an explicit report model. These two analyses connect gate resources and accuracy to an implementation. They are independent of the textbook fidelity convention.
+The [connectivity analysis](../science/connectivity.md) prices the swaps needed when the pair endpoints lack direct edges. The [terminal line construction](../science/terminal-line-fidelity.md) gives an ideal additive circuit using auxiliary ports. The [readout-noise analysis](../science/readout-noise.md) identifies what calibration or added sampling buys under the paired receiver's report model.
