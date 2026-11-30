@@ -481,24 +481,24 @@ The **12 background milestones** connect the batch state to measurement effects,
 
 ### M23 Calibration and readout costs
 
-**Central question.** How can independently flipped signs affect a product score?
+**Central question.** When does a noisy pair receiver still need only a bounded number of batches?
 
-**Understanding target.** Distinguish bias from variance in a calibrated report model.
+**Understanding target.** Distinguish the variance of inverse correction from the best additive count over all allowed receivers.
 
 **Prerequisites.** [M09](#m09-binary-symmetric-channels), [M10](#m10-bounded-scores-and-concentration), [M17](#m17-multiplying-scores-on-a-correlated-batch), [M18](#m18-the-additive-estimator-end-to-end).
 
 **Revise.** An independent symmetric flip of a recorded sign multiplies its mean by a known visibility between zero and one. For independent flips, the attenuation of a product of signs is the product of their visibilities.
 
-**Learn.** Calibrating and inverting that attenuation can restore an unbiased score, with enlarged variance. A flipped branch selector can also choose the wrong basis. With the known flip probability, an extra randomized basis override and signed weight cancel the wrong-basis terms.
+**Learn.** A flipped branch selector can choose the wrong basis. Inverse correction restores the product mean at a variance cost. For additive fidelity, a random matching and an orientation read instead reduce the target to a parity-vector mass with at most $`1/n`$ matching bias. A bounded score estimates that mass. A stochastic simulation of the full two-report channel gives the converse. The best copy cost stays bounded precisely when $`n(p+q)`$ stays bounded.
 
-**Test.** Four recorded signs have independent visibility ½. By what factor is their product mean attenuated?
+**Test.** Suppose each report error is $`n^{-1/2}`$. What does the minimax result say at fixed additive tolerance?
 
-- A. ½
-- B. 1/16
-- C. ¼
-- D. 2
+- A. The batch count stays bounded.
+- B. The logarithm of the batch count grows on the scale $`n^{1/6}`$.
+- C. Inverting the mean contrast proves bounded variance.
+- D. The relative-infidelity result determines the answer.
 
-**Canonical sources.** [Readout-noise model](../science/readout-noise.md).
+**Canonical sources.** [Noisy pair frontier](../science/noisy-pair-frontier.md), [Readout-noise correction](../science/readout-noise.md).
 
 ### M24 Absolute and relative precision
 
@@ -630,13 +630,13 @@ The **12 background milestones** connect the batch state to measurement effects,
 
 **Central question.** Which conclusions can a verifier transfer to a device?
 
-**Understanding target.** Combine the task definition, sharp ideal comparison, near-target regime and implementation costs.
+**Understanding target.** Combine the task definition, sharp ideal comparison, calibrated additive frontier, near-target regime and implementation costs.
 
 **Prerequisites.** [M12](#m12-the-access-and-accuracy-contract), [M18](#m18-the-additive-estimator-end-to-end), [M21](#m21-the-single-coordinate-minimax-rate), [M22](#m22-routing-paired-measurements-on-a-line), [M23](#m23-calibration-and-readout-costs), [M29](#m29-batch-size-and-the-relative-precision-transition).
 
 **Revise.** The ideal result compares the same global target and arbitrary repeatable batch state in two explicit access models. Disjoint CNOTs price the added quantum access. Geometry and readout errors re-enter through their own assumptions.
 
-**Learn.** The local rate comes from an exact reduction to a classical estimation task. The paired rate comes from a bounded operator score. The high-fidelity analysis uses a different relative-precision regime. Runnable finite checks illustrate shared identities and proof steps.
+**Learn.** The local rate comes from an exact reduction to a classical estimation task. The ideal paired rate comes from a bounded operator score. With calibrated pair-report noise, the additive frontier follows from matching and full-record simulation. The near-target analysis uses a separate relative-precision regime. Runnable finite checks illustrate the key identities.
 
 **Test.** A team has only local Pauli readouts and independently calibrated sign flips. Which project claim most directly constrains its idealized worst-case additive estimator?
 
@@ -645,5 +645,5 @@ The **12 background milestones** connect the batch state to measurement effects,
 - C. The local noisy-population-recovery rate
 - D. The nearest-neighbor routing depth
 
-**Canonical sources.** [Scientific model](../science/model.md), [Paired circuit and additive estimate](../science/circuit.md), [Single-qubit Pauli comparison](../science/local-pauli.md), [High-fidelity analysis](../science/high-fidelity.md), [Nearest-neighbor implementation](../science/connectivity.md), [Readout-noise model](../science/readout-noise.md), [Verification guide](../verification/README.md).
+**Canonical sources.** [Scientific model](../science/model.md), [Paired circuit and additive estimate](../science/circuit.md), [Single-qubit Pauli comparison](../science/local-pauli.md), [High-fidelity analysis](../science/high-fidelity.md), [Nearest-neighbor implementation](../science/connectivity.md), [Noisy pair frontier](../science/noisy-pair-frontier.md), [Readout-noise model](../science/readout-noise.md), [Verification guide](../verification/README.md).
 

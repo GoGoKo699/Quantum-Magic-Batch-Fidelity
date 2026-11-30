@@ -10,7 +10,8 @@ Start with README.md for the question, cost comparison and reader routes. The au
 - science/local-pauli.md: exact minimax reduction to noisy population recovery under adaptive single-qubit Pauli readout.
 - science/high-fidelity.md: orientation from withheld sites, inverse-infidelity cost in large batches, and fixed-width arithmetic lower bound.
 - science/connectivity.md: geometric implementation, adjacent CNOT work, and probability bounds on depth.
-- science/readout-noise.md: calibrated report errors and the resulting variance.
+- science/noisy-pair-frontier.md: optimal additive batch law under calibrated report flips, random-matching estimator and adaptive full-record converse.
+- science/readout-noise.md: inverse correction, calibration requirements and variance for relative infidelity.
 
 ## Study and reproduce
 

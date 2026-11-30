@@ -4,7 +4,7 @@ The paired circuit measures a product of signs. Even small sign error rates accu
 
 ## Readout model
 
-The CNOTs, basis changes, and underlying projective measurements are ideal. For each measured pair, the apparatus reports the wrong parity bit with probability $`p\lt 1/2`$ after projecting onto the true parity sector. The basis choice on the other qubit uses the reported bit. The sign of that qubit's Pauli outcome is independently reported incorrectly with probability $`q\lt 1/2`$. These flips are independent across pairs and shots and of the underlying outcomes. The same analysis allows separate known rates on each pair, with a product of pair-specific contrasts.
+The CNOTs, basis changes, and underlying projective measurements are ideal. For each measured pair, the apparatus reports the wrong parity bit with probability $`p\lt 1/2`$ after projecting onto the true parity sector. The basis choice on the other qubit uses the reported bit. The sign of that qubit's Pauli outcome is independently reported incorrectly with probability $`q\lt 1/2`$. These flips are independent across pairs and shots and of the underlying outcomes. This inverse-correction analysis also allows separate known rates on each pair, with a product of pair-specific contrasts. The [matching minimax result](noisy-pair-frontier.md) uses common pair rates.
 
 Define the pair contrast $`\gamma=(1-2p)(1-2q)`$. For any single-qubit sign outside the pairs, allow its own independent reporting error. Coherent gate faults, altered measurement backaction, leakage, and correlated reporting errors are outside this model.
 
@@ -30,7 +30,7 @@ Draw the subset and make the pairs as in the ideal additive estimator. Replace e
 R_{\max}=\frac{\sqrt{2}}{1-2q_s}\gamma^{-\lfloor n/2\rfloor}.
 ```
 
-Hoeffding's inequality gives a sufficient shot count of $`O(R_{\max}^2 a^{-2}\log(1/\delta))`$ for additive error $`a`$. At small rates, the factor from the pair correction is $`\exp(O(n(p+q)))`$. In particular, dimension-independent additive shot scaling survives if $`n(p+q)`$ is bounded and the singleton contrast stays bounded away from zero. The sufficient bound is for this inverse correction. It does not characterize the minimax cost of all noisy protocols.
+Hoeffding's inequality gives a sufficient shot count of $`O(R_{\max}^2 a^{-2}\log(1/\delta))`$ for additive error $`a`$. At small rates, the factor from the pair correction is $`\exp(O(n(p+q)))`$. In particular, dimension-independent additive shot scaling survives if $`n(p+q)`$ is bounded and the singleton contrast stays bounded away from zero. The [noisy pair frontier](noisy-pair-frontier.md) gives the minimax additive cost at fixed accuracy and confidence. It uses random matching and a bounded parity-weight score. The calculation here also supplies the inverse correction needed for the relative-infidelity estimator below.
 
 ## Relative infidelity
 
