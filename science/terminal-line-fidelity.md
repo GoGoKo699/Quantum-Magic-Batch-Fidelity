@@ -4,6 +4,8 @@ An ideal Clifford circuit on a line can estimate the global fidelity to the prod
 
 Each site contains one data qubit and may have one auxiliary port in each direction. An on-site CNOT may connect any two qubits at that site. A cross-site CNOT may connect the facing ports of two adjacent sites. Gates and terminal Pauli reports are ideal throughout this account. Each shot consumes one batch, which may be entangled across its sites, and uses fresh product auxiliary states.
 
+If the reports can flip, keep the three or fewer intended outcomes at each site in their measurement bases until encoding. [The report-count theorem](report-depth.md) prices the resulting circuit and bounds any other terminal verifier at the same cross-site depth.
+
 ## Measuring the selected-site checks
 
 Fix a nonempty subset $`S=\{s_1\lt \cdots\lt s_m\}`$ and a setting $`\beta\in\{0,1\}`$. Write $`B_0=\prod_{j=1}^m X_{s_j}`$ and $`B_1=Y_{s_1}\prod_{j=2}^m X_{s_j}`$. The circuit jointly measures $`B_\beta`$ and the $`m-1`$ checks $`Q_j=Z_{s_j}Z_{s_{j+1}}`$.

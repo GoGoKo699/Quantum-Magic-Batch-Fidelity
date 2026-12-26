@@ -13,11 +13,12 @@ Start with README.md for the question, cost comparison and reader routes. The au
 - science/terminal-line-fidelity.md: one cross-site CNOT layer with auxiliary ports, terminal joint measurement, additive score, and zero-layer lower bound.
 - science/noisy-pair-frontier.md: optimal additive batch law under calibrated report flips, random-matching estimator and adaptive full-record converse.
 - science/readout-noise.md: inverse correction, calibration requirements and variance for relative infidelity.
+- science/report-depth.md: optimal total detector reports at bounded batch count on a line. Read the random-defect test for the adaptive lower bound, then the packet routing and coding construction for sufficiency. The paired noise law uses different access.
 
 ## Study and reproduce
 
 - learning/WATROUS_BRIDGE.md: one textbook anchor and its connections to the proof.
 - learning/MILESTONES.md: the 30-stop route through the measurement and statistical arguments.
-- verification/README.md: finite checks, command and evidence scope.
+- verification/README.md: reproducible checks and evidence scope. Run python3 -B verification/check_report_depth.py for detector mixtures, packet routing and block decoding.
 - references/RELATED_WORK.md and references/references.bib: scientific attribution and source comparisons.
 - https://github.com/GoGoKo699/Fermionic-Correlation-Readout: sister project. Its Bell-path readout supplies the geometric construction, and its signed-Majorana-matching fidelity estimator uses random projector terms from this project.

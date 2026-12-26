@@ -235,7 +235,7 @@ The **12 background milestones** connect the batch state to measurement effects,
 
 **Revise.** If a record B can be generated from A using a known randomized map independent of the unknown input, any estimator fed B can also run on A by applying that map first.
 
-**Learn.** A lower bound for the more informative experiment A therefore constrains procedures using B. The classical minimax equivalence will use simulations in both directions on their stated domains.
+**Learn.** A lower bound for the more informative experiment A therefore constrains procedures using B. The classical minimax equivalence uses simulations in both directions on their stated domains. The terminal converse gives a tester a table of coupled ideal outcomes. Discarding the table simulates the actual noisy record, so the tester bounds what the verifier can learn.
 
 **Test.** A can simulate B. Every estimator using A needs at least 100 samples for a given task. What follows for B?
 
@@ -244,7 +244,7 @@ The **12 background milestones** connect the batch state to measurement effects,
 - C. It can need at most 100 samples
 - D. Its copy cost is unrelated
 
-**Canonical sources.** [Single-qubit Pauli comparison](../science/local-pauli.md), [High-fidelity analysis](../science/high-fidelity.md).
+**Canonical sources.** [Single-qubit Pauli comparison](../science/local-pauli.md), [High-fidelity analysis](../science/high-fidelity.md), [Ideal record coupling](../science/report-depth.md#a-common-table-of-ideal-outcomes).
 
 ### M12 The access and accuracy contract
 
@@ -468,7 +468,7 @@ The **12 background milestones** connect the batch state to measurement effects,
 
 **Revise.** On a line, pair successive selected sites in position order. The intervals between endpoints of these pairs are disjoint. Swap along each interval to bring the endpoints together, apply its CNOT and read the two qubits at their tracked positions.
 
-**Learn.** The gate count adds interval lengths. The parallel depth depends on the longest interval. Fair independent subset selection yields a logarithmic longest gap with high probability. With auxiliary ports, prepare Bell pairs across the occupied span in one cross-site layer. The terminal reports recover a relative $`Z`$ sign for each pair of consecutive selected sites and one equatorial sign across the subset. Reconstruct the relative signs for selected sites $`1,3,5`$ when the two decoded checks report $`-1`$ and $`+1`$, using $`z_1=1`$.
+**Learn.** The gate count adds interval lengths. The parallel depth depends on the longest interval. Fair independent subset selection yields a logarithmic longest gap with high probability. With auxiliary ports, prepare Bell pairs across the occupied span in one cross-site layer. The terminal reports recover a relative $`Z`$ sign for each pair of consecutive selected sites and one equatorial sign across the subset. Reconstruct the relative signs for selected sites $`1,3,5`$ when the two decoded checks report $`-1`$ and $`+1`$, using $`z_1=1`$. Before detection, up to three intended reports per site can travel to a block endpoint. Three serialized SWAPs cost nine neighboring CNOT layers per step, so the original Bell layer plus nine further layers can gather blocks of two sites.
 
 **Test.** If one shot has disjoint routing intervals of lengths 2 and 8, which quantity governs the parallel routing depth?
 
@@ -481,24 +481,26 @@ The **12 background milestones** connect the batch state to measurement effects,
 
 ### M23 Calibration and readout costs
 
-**Central question.** When does a noisy pair receiver still need only a bounded number of batches?
+**Central question.** What changes when a verifier can protect its detector reports before measurement?
 
-**Understanding target.** Distinguish the variance of inverse correction from the best additive count over all allowed receivers.
+**Understanding target.** Separate the batch count of the noisy pair circuit from the report count of a coded terminal circuit.
 
-**Prerequisites.** [M09](#m09-binary-symmetric-channels), [M10](#m10-bounded-scores-and-concentration), [M17](#m17-multiplying-scores-on-a-correlated-batch), [M18](#m18-the-additive-estimator-end-to-end).
+**Prerequisites.** [M09](#m09-binary-symmetric-channels), [M10](#m10-bounded-scores-and-concentration), [M11](#m11-simulation-and-distinguishability), [M17](#m17-multiplying-scores-on-a-correlated-batch), [M18](#m18-the-additive-estimator-end-to-end), [M22](#m22-routing-paired-measurements-on-a-line).
 
 **Revise.** An independent symmetric flip of a recorded sign multiplies its mean by a known visibility between zero and one. For independent flips, the attenuation of a product of signs is the product of their visibilities.
 
-**Learn.** A flipped branch selector can choose the wrong basis. Inverse correction restores the product mean at a variance cost. For additive fidelity, a random matching and an orientation read instead reduce the target to a parity-vector mass with at most $`1/n`$ matching bias. A bounded score estimates that mass. A stochastic simulation of the full two-report channel gives the converse. The best copy cost stays bounded precisely when $`n(p+q)`$ stays bounded.
+**Learn.** A flipped branch selector can choose the wrong basis. Inverse correction restores the product mean at a variance cost. For additive fidelity, a random matching and an orientation read instead reduce the target to a parity-vector mass with at most $`1/n`$ matching bias. A bounded score estimates that mass. A stochastic simulation of the full two-report channel gives the converse. With one read per paired output the best copy cost stays bounded precisely when $`n(p+q)`$ stays bounded.
 
-**Test.** Suppose each report error is $`n^{-1/2}`$. What does the minimax result say at fixed additive tolerance?
+The terminal circuit allows extra reports. At depth $`D`$, one detector can see defects at no more than $`2D+1`$ input sites. A uniformly random defect on each fresh batch forces order $`n\log n/D`$ reports at bounded batch count for depths from one through $`\log_2 n`$. Coding neighboring labels together before detection achieves this cost. Verify that quadrupling the width from $`2^{10}`$ to $`2^{12}`$ while taking $`D=\log_2 n`$ multiplies the expression by four.
+
+**Test.** In the paired model with one read per output, suppose each report error is $`n^{-1/2}`$. What does the minimax result say at fixed additive tolerance?
 
 - A. The batch count stays bounded.
 - B. The logarithm of the batch count grows on the scale $`n^{1/6}`$.
 - C. Inverting the mean contrast proves bounded variance.
 - D. The relative-infidelity result determines the answer.
 
-**Canonical sources.** [Noisy pair frontier](../science/noisy-pair-frontier.md), [Readout-noise correction](../science/readout-noise.md).
+**Canonical sources.** [Noisy pair frontier](../science/noisy-pair-frontier.md), [Readout-noise correction](../science/readout-noise.md), [Report count and depth](../science/report-depth.md).
 
 ### M24 Absolute and relative precision
 
@@ -636,7 +638,7 @@ The **12 background milestones** connect the batch state to measurement effects,
 
 **Revise.** The ideal result compares the same global target and arbitrary repeatable batch state in two explicit access models. Disjoint CNOTs price the added quantum access. Geometry and readout errors re-enter through their own assumptions.
 
-**Learn.** The local rate comes from an exact reduction to a classical estimation task. The ideal paired rate comes from a bounded operator score. With calibrated pair-report noise, the additive frontier follows from matching and full-record simulation. The near-target analysis uses a separate relative-precision regime. Runnable finite checks illustrate the key identities.
+**Learn.** The local rate comes from an exact reduction to a classical estimation task. The ideal paired rate comes from a bounded operator score. With calibrated pair-report noise, the additive frontier follows from matching and full-record simulation. The near-target analysis uses a separate relative-precision regime. On a terminal line, a linear total report budget at fixed detector noise needs at least logarithmic depth for bounded batches. A logarithmic-depth construction also charges growing local width, decoding and gate work.
 
 **Test.** A team has only local Pauli readouts and independently calibrated sign flips. Which project claim most directly constrains its idealized worst-case additive estimator?
 
@@ -645,5 +647,5 @@ The **12 background milestones** connect the batch state to measurement effects,
 - C. The local noisy-population-recovery rate
 - D. The nearest-neighbor routing depth
 
-**Canonical sources.** [Scientific model](../science/model.md), [Paired circuit and additive estimate](../science/circuit.md), [Single-qubit Pauli comparison](../science/local-pauli.md), [High-fidelity analysis](../science/high-fidelity.md), [Nearest-neighbor implementation](../science/connectivity.md), [Terminal line fidelity](../science/terminal-line-fidelity.md), [Noisy pair frontier](../science/noisy-pair-frontier.md), [Readout-noise model](../science/readout-noise.md), [Verification guide](../verification/README.md).
+**Canonical sources.** [Scientific model](../science/model.md), [Paired circuit and additive estimate](../science/circuit.md), [Single-qubit Pauli comparison](../science/local-pauli.md), [High-fidelity analysis](../science/high-fidelity.md), [Nearest-neighbor implementation](../science/connectivity.md), [Terminal line fidelity](../science/terminal-line-fidelity.md), [Noisy pair frontier](../science/noisy-pair-frontier.md), [Readout-noise model](../science/readout-noise.md), [Total report cost](../science/report-depth.md), [Verification guide](../verification/README.md).
 
