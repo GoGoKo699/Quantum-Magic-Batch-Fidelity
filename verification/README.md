@@ -50,3 +50,22 @@ Dimension-uniform lower construction: 15 weight-channel tail and mass cases.
 ```
 
 The check enumerates commuting Pauli pairs with the second basis conditioned on the first report. It tests both one-sided and two-sided report noise, the stochastic factorization, and the first-report marginal used when deferring a basis choice. Conditional parity laws for the CNOT receiver are checked on all four latent product states. For widths three through fourteen, the verifier enumerates matching histograms and solves the score program with the HiGHS linear solver. It checks the bias for each latent weight after matching, orientation, and report noise. Cases up to width 512 verify the signed hard pair, its output coefficient tail, and the separation at weight zero. The floating-point tolerance is `1e-10`. The [proof](../science/noisy-pair-frontier.md) establishes the arbitrary-width claim.
+
+## Report count and cross-site depth
+
+Run the [report-depth verifier](check_report_depth.py) with Python 3.10 or newer and the standard library.
+
+```sh
+python3 -B verification/check_report_depth.py
+```
+
+```text
+Detector mixtures: 72 truncated cases and exact overlap controls.
+Correlated labels and fresh versus persistent defects passed.
+Packet routing: 64 depth budgets passed.
+Block coding: 512 exact decodes, 3 sufficient lengths and report floor passed.
+```
+
+The verifier enumerates noisy words directly, then compares their divergence to the mask-intersection formula on uneven layouts. Four disjoint single-bit shifts at noise $`1/10`$ give chi-squared divergence $`16/9`$. Making all shifts coincide gives $`64/9`$. A correlated two-bit example checks the effect of hiding the common table. A separate adaptive two-shot example detects accidentally reusing a single defect location across independent preparations.
+
+The routing check propagates independent wire labels through the three CNOTs of each SWAP. It verifies the order and clearance of the packets for 64 depth budgets. A small binary code of length six and dimension three checks all eight messages and all 64 flip patterns with deterministic tie breaking. This code tests the circuit logic. The asymptotic construction chooses larger distances and lengths. Floating-point checks evaluate the two sufficient length bounds and the 65,536-site lower-bound example in the [report-count proof](../science/report-depth.md). These checks provide no estimate of gate imperfections or experimental timing.
