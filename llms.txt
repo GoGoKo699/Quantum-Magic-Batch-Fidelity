@@ -22,3 +22,8 @@ Start with README.md for the question, cost comparison and reader routes. The au
 - verification/README.md: reproducible checks and evidence scope. Run python3 -B verification/check_report_depth.py for detector mixtures, packet routing and block decoding.
 - references/RELATED_WORK.md and references/references.bib: scientific attribution and source comparisons.
 - https://github.com/GoGoKo699/Fermionic-Correlation-Readout: sister project. Its Bell-path readout supplies the geometric construction, and its signed-Majorana-matching fidelity estimator uses random projector terms from this project.
+
+## Can unlimited batches save detector reports?
+
+- [Argument and assumptions](science/unlimited-batches.md) — Even with no cap on the number of fresh batches, a terminal verifier on a line still needs order n log n / D expected reports on the perfect source for depths up to log₂ n.
+- [Finite example](verification/check_unlimited_batches.py) — Enumerates an adaptive binary tree to depth eight. It checks the affinity identity and the crossing charge, not the Clifford construction.

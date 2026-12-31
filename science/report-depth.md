@@ -104,3 +104,7 @@ One can take $`s=O_q(k+\log(J/a))`$. Each shot uses $`Js`$ noisy reports and $`O
 Before the experiment one can test all nonzero messages for each random generator, using at most two trials in expectation. A simple exhaustive decoder and generator check cost $`O(2^k ks)`$ bit operations per block and per candidate, respectively. This is polynomial for the stated depths. Neither efficient hardware timing nor optimal decoding work follows. The argument does not extend unchanged to errors before encoding, correlated detector flips, within-shot feedforward or coherent memory across batches.
 
 See [comparisons and attribution](../references/RELATED_WORK.md#protecting-terminal-reports) and [finite checks](../verification/README.md#report-count-and-cross-site-depth).
+
+## Can unlimited batches save detector reports?
+
+Even with no cap on the number of fresh batches, a terminal verifier on a line still needs order n log n / D expected reports on the perfect source for depths up to log₂ n. See the [derivation and assumptions](unlimited-batches.md).

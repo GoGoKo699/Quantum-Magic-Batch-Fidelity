@@ -69,3 +69,21 @@ Block coding: 512 exact decodes, 3 sufficient lengths and report floor passed.
 The verifier enumerates noisy words directly, then compares their divergence to the mask-intersection formula on uneven layouts. Four disjoint single-bit shifts at noise $`1/10`$ give chi-squared divergence $`16/9`$. Making all shifts coincide gives $`64/9`$. A correlated two-bit example checks the effect of hiding the common table. A separate adaptive two-shot example detects accidentally reusing a single defect location across independent preparations.
 
 The routing check propagates independent wire labels through the three CNOTs of each SWAP. It verifies the order and clearance of the packets for 64 depth budgets. A small binary code of length six and dimension three checks all eight messages and all 64 flip patterns with deterministic tie breaking. This code tests the circuit logic. The asymptotic construction chooses larger distances and lengths. Floating-point checks evaluate the two sufficient length bounds and the 65,536-site lower-bound example in the [report-count proof](../science/report-depth.md). These checks provide no estimate of gate imperfections or experimental timing.
+
+## Unlimited batches
+
+[Proof](../science/unlimited-batches.md) · [Script](check_unlimited_batches.py)
+
+Enumerates an adaptive binary tree to depth eight. It checks the affinity identity and the crossing charge, not the Clifford construction.
+
+Run with Python 3.11 or later at the repository root, keeping assertions enabled.
+
+```bash
+python3 verification/check_unlimited_batches.py
+```
+
+Expected output follows.
+
+```text
+Stopped affinity and crossing bound passed
+```
