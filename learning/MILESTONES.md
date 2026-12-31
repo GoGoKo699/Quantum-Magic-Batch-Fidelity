@@ -649,3 +649,8 @@ The terminal circuit allows extra reports. At depth $`D`$, one detector can see 
 
 **Canonical sources.** [Scientific model](../science/model.md), [Paired circuit and additive estimate](../science/circuit.md), [Single-qubit Pauli comparison](../science/local-pauli.md), [High-fidelity analysis](../science/high-fidelity.md), [Nearest-neighbor implementation](../science/connectivity.md), [Terminal line fidelity](../science/terminal-line-fidelity.md), [Noisy pair frontier](../science/noisy-pair-frontier.md), [Readout-noise model](../science/readout-noise.md), [Total report cost](../science/report-depth.md), [Verification guide](../verification/README.md).
 
+## Can unlimited batches save detector reports?
+
+What goes wrong if a per-batch square-root error is summed over arbitrarily many tiny batches? Count only nonempty masks and compare squared Hellinger distances.
+
+[Starting result](../science/report-depth.md) · [Solution](../science/unlimited-batches.md) · [Finite example](../verification/check_unlimited_batches.py)

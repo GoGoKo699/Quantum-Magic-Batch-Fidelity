@@ -54,6 +54,12 @@ The [verification guide](verification/README.md) describes the terminal line che
 
 The copy bounds assume independent preparations of the same unknown batch state. They allow arbitrary correlations and coherence within each batch. The terminal report bound permits extra local wires and classical adaptation between shots. It prices all detector outputs and assumes ideal premeasurement operations. The noisy pair frontier allows one destructive Pauli read per site after ideal gates, with independent calibrated report flips and a bounded-contrast singleton option. Hardware routing and relative-precision readout costs are discussed in their respective accounts.
 
+## Can unlimited batches save detector reports?
+
+Even with no cap on the number of fresh batches, a terminal verifier on a line still needs order n log n / D expected reports on the perfect source for depths up to log₂ n.
+
+[Proof and scope](science/unlimited-batches.md) · [Reproduce the calculation](verification/README.md#unlimited-batches)
+
 ## Purpose and contact
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).
