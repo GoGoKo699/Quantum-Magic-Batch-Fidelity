@@ -72,3 +72,13 @@ The [noisy pair proof](../science/noisy-pair-frontier.md) combines two uses of c
 An additive fidelity guarantee treats all points of the interval $`[0,1]`$ alike. An estimate of small infidelity $`e=1-F`$ at relative error $`r`$ needs an additive error at most $`re`$. The project adapts the subset score to that scale by averaging over even subsets in one part of a batch and using the other part to read the overall sign. The even-subset mean singles out the two constant sign patterns, and the majority measurement distinguishes their signs with a calibrated error. The [high-fidelity analysis](../science/high-fidelity.md) bounds both the bias and variance and gives a lower bound under general one-batch stabilizer access. The field-conjugation and noisy-population results are supplied by the project proofs and research literature.
 
 The [connectivity analysis](../science/connectivity.md) prices the swaps needed when the pair endpoints lack direct edges. The [terminal line construction](../science/terminal-line-fidelity.md) gives an ideal additive circuit using auxiliary ports. The [readout-noise analysis](../science/readout-noise.md) identifies what calibration or added sampling buys under the paired receiver's report model.
+
+<a name="deep-readout"></a>
+
+## How many reports are needed at large depth?
+
+At depth equal to the line length, can one protect a global decision with a constant number of noisy detector reports? Why would simply encoding every ideal terminal bit miss this possibility?
+
+**Solution.** Gather the qubits into a constant number of blocks. Test each entire block coherently against its target and repeat the resulting one-bit decision before noisy readout. Keeping a copy of every original terminal label would cost order n reports. The block test needs a broader gate set than Clifford processing.
+
+[Full argument](../science/deep-readout.md) · [Check the calculation](../verification/check_deep_readout.py)

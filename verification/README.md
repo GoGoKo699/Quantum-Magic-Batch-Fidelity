@@ -87,3 +87,9 @@ Expected output follows.
 ```text
 Stopped affinity and crossing bound passed
 ```
+
+## How many reports are needed at large depth?
+
+[Proof](../science/deep-readout.md)
+
+Run `python3 verification/check_deep_readout.py` from the repository root using Python 3.10 or later. The test computes the full noisy terminal likelihood for short examples, verifies the overlap formula for repeated masks and checks the depth-dependent truncation order. The final line is `OK`. The finite test illustrates the argument. The general guarantee follows from the proof.
