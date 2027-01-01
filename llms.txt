@@ -27,3 +27,7 @@ Start with README.md for the question, cost comparison and reader routes. The au
 
 - [Argument and assumptions](science/unlimited-batches.md) — Even with no cap on the number of fresh batches, a terminal verifier on a line still needs order n log n / D expected reports on the perfect source for depths up to log₂ n.
 - [Finite example](verification/check_unlimited_batches.py) — Enumerates an adaptive binary tree to depth eight. It checks the affinity identity and the crossing charge, not the Clifford construction.
+
+How many reports are needed at large depth?
+Allowing arbitrary local unitaries, the optimal noisy report cost at every line depth D from one to n is of order (n/D) log(1+n/D), even with unlimited fresh batches.
+Read science/deep-readout.md for the proof, learning/WATROUS_BRIDGE.md for the exercise and verification/README.md for the check.

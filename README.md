@@ -60,6 +60,12 @@ Even with no cap on the number of fresh batches, a terminal verifier on a line s
 
 [Proof and scope](science/unlimited-batches.md) · [Reproduce the calculation](verification/README.md#unlimited-batches)
 
+## How many reports are needed at large depth?
+
+Allowing arbitrary local unitaries, the optimal noisy report cost at every line depth D from one to n is of order (n/D) log(1+n/D), even with unlimited fresh batches.
+
+[Derivation and scope](science/deep-readout.md) · [Worked example](learning/WATROUS_BRIDGE.md#deep-readout) · [Finite check](verification/check_deep_readout.py)
+
 ## Purpose and contact
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).
